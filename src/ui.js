@@ -428,8 +428,7 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
         <!-- 안내 푸터 -->
         <div class="text-center text-muted mt-4" style="font-size: 12px; line-height: 1.6;">
           • 알람별로 <b>최저 ~ 최고 온도 구간</b>을 설정해 중복 없이 감시<br />
-          • 아이폰 Bark 긴급 알림(무음·수면 돌파 / 진동 전용 및 음량 조절 지원)<br />
-          <p style="margin-top:8px">&copy; Designed by AnSangHyun 2026</p>
+          • 아이폰 Bark 긴급 알림(무음·수면 돌파 / 진동 전용 및 음량 조절 지원)
         </div>
 
 
@@ -524,8 +523,8 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
 
       </main>
 
-
-      </main>
+      <footer>
+          <p style="margin-top:8px">&copy; Designed by AnSangHyun 2026</p></footer>
     </div>
 
     <!-- 알람 추가/수정 모달 -->
