@@ -523,7 +523,7 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
 
       </main>
 
-      <footer>
+      <footer class="text-center text-muted mt-4" style="font-size: 12px; line-height: 1.6;">
           <p style="margin-top:8px">&copy; Designed by AnSangHyun 2026</p></footer>
     </div>
 
