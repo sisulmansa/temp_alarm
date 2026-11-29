@@ -12,7 +12,7 @@
 export const USERS = [
   {
     id: "worker_1",
-    name: "안상현",
+    name: "아이폰(ASH)",
     platform: "iphone",
     key: "hEy8zQaMHVdGVLVLdHUL7m",
     defaultEnabled: true,

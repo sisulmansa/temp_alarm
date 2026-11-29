@@ -247,6 +247,75 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
         display: none;
         white-space: nowrap;
       }
+
+      /* 하단 참고 섹션 (History & 예방 활동) 스타일 */
+      .ref-card {
+        background: #ffffff;
+        border-radius: 12px;
+        padding: 20px;
+        margin-top: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      }
+      .ref-card.history-card {
+        border-top: 5px solid #dc3545;
+      }
+
+      .ref-card.prevent-card {
+        border-top: 5px solid #17324d;
+      }
+      .ref-title {
+        font-size: 16.5px;
+        font-weight: bold;
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #eef2f5;
+      }
+      .history-item {
+        background-color: #f8f9fa;
+        border-left: 3px solid #dc3545;
+        border-radius: 6px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        font-size: 13.5px;
+        line-height: 1.55;
+      }
+      .history-item:last-child {
+        margin-bottom: 0;
+      }
+      .prevent-block {
+        margin-bottom: 16px;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: #333;
+      }
+      .prevent-block:last-child {
+        margin-bottom: 0;
+      }
+      .prevent-sub-title {
+        font-size: 14.5px;
+        font-weight: bold;
+        color: #17324d;
+        margin-bottom: 6px;
+      }
+      .bypass-table {
+        width: 100%;
+        font-size: 13px;
+        text-align: center;
+        margin-top: 8px;
+        margin-bottom: 0;
+      }
+      .bypass-table th {
+        background-color: #e8f4fd;
+        color: #052c65;
+      }
+      .monitor-sub {
+        background-color: #f8f9fa;
+        border-radius: 8px;
+        padding: 12px 14px;
+        margin-top: 8px;
+        border: 1px solid #e9ecef;
+      }
+
     </style>
   </head>
   <body>
@@ -335,9 +404,6 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
               <div class="fw-bold" style="font-size: 15px; color: #17324d;">
                 👥 수신자별 알림 · 진동/음량 설정
               </div>
-              <div class="text-muted" style="font-size: 12px;">
-                당직자만 ON으로 켜고, 공동 수면 시 <b>진동만</b> 또는 <b>작게</b>를 선택하세요.
-              </div>
             </div>
             <span id="activeUserBadge" class="badge bg-primary rounded-pill px-2 py-1" style="font-size: 11px;">
               0명 수신
@@ -365,6 +431,100 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           • 아이폰 Bark 긴급 알림(무음·수면 돌파 / 진동 전용 및 음량 조절 지원)<br />
           <p style="margin-top:8px">&copy; Designed by AnSangHyun 2026</p>
         </div>
+
+
+
+        <!-- 동파 예방 활동 -->
+        <section id="prevent" class="ref-card prevent-card">
+          <div class="ref-title" style="color: #17324d;">🛡️ 동파 예방 활동</div>
+
+                    <div class="prevent-block">
+            <div class="prevent-sub-title text-danger">1. 천장온도(OUT) 1℃ 이하시 천장내부 조치사항</div>
+            <table class="table table-bordered bypass-table">
+              <thead>
+                <tr>
+                  <th>위험물운반로</th>
+                  <th>에스컬레이터 앞</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fw-bold text-primary">
+                  <td>열선 전원램프 점등상태 확인</td>
+                  <td>점검구 개방</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        
+          <div class="prevent-block">
+            <div class="prevent-sub-title">2. 외기온도 저하에 따른 공조기 난방수 By-Pass 개도</div>
+            <table class="table table-bordered bypass-table">
+              <thead>
+                <tr>
+                  <th>0°C</th>
+                  <th>-5°C</th>
+                  <th>-10°C</th>
+                  <th>-15°C</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="fw-bold text-primary">
+                  <td>5%</td>
+                  <td>10%</td>
+                  <td>15%</td>
+                  <td>20%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">3. 동파사고 발생 시</div>
+            <div class="ps-2">방재센터 1명, 대기환경배기설비 1명 이동 및 순차적 Off</div>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">4. 외기 -10°C 이하 시</div>
+            <ul class="mb-0 ps-3">
+              <li>방재실 0~3H, 3~6H 번갈아 1명 대기</li>
+              <li>E5동 세미나실용  공조기 가동</li>
+              <li>E57동 연구실용 공조기 가동</li>
+              <li>E6동 업무지원팀용 공조기 가동</li>
+              <li>E6동 1층 E/S 앞 EHP 2대 가동</li>
+              <li>E8동 협력사사무실용 공조기 가동</li>
+            </ul>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">5. 방재센터 모니터링 대상</div>
+
+            <div class="monitor-sub">
+              <strong class="d-block text-dark mb-1">1) 각 동 난방 열교환기 / 설정온도 미달 시 (단계별)</strong>
+              <div>① 순환펌프 추가 가동</div>
+              <div>② Main By-Pass 개방</div>
+              <div>③ 각 열교환기 별 By-Pass 개방 <span class="text-danger fw-bold">(방재센터 및 각 현장 기계실 1명 필수 대기)</span></div>
+              <div>④ 공조기 설정 온도 하향 조정</div>
+            </div>
+
+            <div class="monitor-sub">
+              <strong class="d-block text-dark mb-1">2) 공조기 급기온도 및 동파방지댐퍼코일 토출온도 등</strong>
+              <div>① 현장 난방 밸브 동작 상태 확인 / 미동작 시 By-Pass 추가 개방</div>
+              <div>② 동파방지 댐퍼코일 댐퍼 액츄에이터 고장 시 / 액츄에이터 분리 수동 개방</div>
+            </div>
+
+            <div class="monitor-sub">
+              <strong class="d-block text-dark mb-1">3) FCU 파이프 온도</strong>
+              <div>① 파이프 온도 3°C or 실내온도 1°C 이하 시 동파방지모드 가동 <span class="text-danger">(파이프 온도 2°C 알람)</span></div>
+              <div>② 실내온도 23°C 이상 시 동파방지모드 정지</div>
+              <div>③ FCU 가동 후 파이프 온도 상승 및 정상 동작 유무 확인</div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+
       </main>
     </div>
 
@@ -630,7 +790,7 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           const platformLabel = user.platform === "android" ? "Android" : "iPhone";
           const statusBadge = user.enabled
             ? "<span class='badge bg-success ms-1' style='font-size: 10.5px;'>수신 ON</span>"
-            : "<span class='badge bg-secondary ms-1' style='font-size: 10.5px;'>휴무 OFF</span>";
+            : "<span class='badge bg-secondary ms-1' style='font-size: 10.5px;'>OFF</span>";
 
           let modeButtonsHtml = "";
           MODE_OPTIONS.forEach(function (opt) {
