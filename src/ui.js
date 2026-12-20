@@ -324,8 +324,8 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
       <header class="header-bar text-white px-3 pb-3 sticky-top shadow-sm">
         <div class="d-flex justify-content-between align-items-center">
           <div><h1 class="h5 fw-bold mb-0">🌡️ LG SciencePark</h1></div>
-          <a id="homeBtn" href="#" class="btn btn-outline-light btn-sm rounded-pill px-3 py-1 fw-bold" style="font-size: 12px;">
-            외기온도</a>
+          <a id="homeBtn" href="https://www.weather.go.kr/w/index.do#dong/1150060300/37.56274084921693/126.83103840483581/%EC%84%9C%EC%9A%B8%20%EA%B0%95%EC%84%9C%EA%B5%AC%20%EB%A7%88%EA%B3%A1%EB%8F%99/SCH/LG%EC%82%AC%EC%9D%B4%EC%96%B8%EC%8A%A4%ED%8C%8C%ED%81%AC%20%EB%A7%88%EA%B3%A1" class="btn btn-outline-light btn-sm rounded-pill px-3 py-1 fw-bold" style="font-size: 12px;">
+            날씨누리</a>
         </div>
       </header>
 
