@@ -4,6 +4,8 @@ import { USERS } from "./users.js";
 const LOCATION = {
   name: "서울시 강서구 마곡중앙10로 30",
   shortName: "LG 사이언스파크",
+  awsStn: 404, // 기상청 강서 AWS 관측소 (해발 9m)
+  awsName: "강서 AWS",
   nx: 57,
   ny: 127,
   gridCols: 149,
@@ -12,8 +14,8 @@ const LOCATION = {
 
 const KV_STATE_KEY = "app_state";
 const MAX_ALARMS = 5;
-const TEMP_CACHE_TTL_MS = 3 * 60 * 1000; // 웹 1분 자동갱신용 기상청 3분 캐시
-const KMA_TIMEOUT_MS = 4500;
+const TEMP_CACHE_TTL_MS = 60 * 1000; // 1분 캐시 (수동 새로고침·실측 반영 개선)
+const KMA_TIMEOUT_MS = 6000;
 const PUSH_TIMEOUT_MS = 6000;
 
 // '진동만' 모드일 때 전화벨처럼 연속 진동을 유도하기 위한 반복 횟수 및 간격
@@ -72,6 +74,15 @@ function formatKstDateTime(dateObj) {
   return `${yyyy}-${mm}-${dd} ${hh}:${mi}:${ss}`;
 }
 
+function formatKstYmdhm(dateObj) {
+  const yyyy = dateObj.getUTCFullYear();
+  const mm = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
+  const dd = String(dateObj.getUTCDate()).padStart(2, "0");
+  const hh = String(dateObj.getUTCHours()).padStart(2, "0");
+  const mi = String(dateObj.getUTCMinutes()).padStart(2, "0");
+  return `${yyyy}${mm}${dd}${hh}${mi}`;
+}
+
 function formatKmaParts(dateObj) {
   const yyyy = dateObj.getUTCFullYear();
   const mm = String(dateObj.getUTCMonth() + 1).padStart(2, "0");
@@ -103,7 +114,7 @@ function maskSecret(val) {
 }
 
 // 타임아웃이 보장되는 안전한 fetch 래퍼
-async function fetchWithTimeout(url, options = {}, timeoutMs = 5000) {
+async function fetchWithTimeout(url, options = {}, timeoutMs = 6000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
@@ -327,8 +338,73 @@ async function saveState(env, state) {
 }
 
 // ============================================================================
-// 기상청 API허브 외기온도 조회 (타임아웃 + 자동 폴백)
+// 기상청 API허브 외기온도 조회 (1순위 AWS 실측 -> 초단기실황 -> 격자 자동 폴백)
 // ============================================================================
+
+// AWS 매분자료 텍스트 파싱 (헤더의 TA 컬럼 자동 탐지, 기본 인덱스 8)
+function parseAwsMinTemp(text, targetStn) {
+  const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+  let taIdx = 8; // 기본: YYMMDDHHMI STN WD1 WS1 WDS WSS WD10 WS10 TA ...
+
+  for (const line of lines) {
+    if (line.startsWith("#")) {
+      const headerTokens = line
+        .replace(/^#+\s*/, "")
+        .split(/[\s,]+/)
+        .filter(Boolean);
+      const foundTa = headerTokens.indexOf("TA");
+      if (foundTa >= 2 && headerTokens.includes("STN")) {
+        taIdx = foundTa;
+      }
+    }
+  }
+
+  const dataRows = [];
+  for (const line of lines) {
+    if (line.startsWith("#")) continue;
+    const tokens = line.split(/[\s,]+/).filter(Boolean);
+    if (tokens.length <= taIdx) continue;
+    if (!/^\d{12}$/.test(tokens[0])) continue;
+    if (targetStn && Number(tokens[1]) !== targetStn) continue;
+    dataRows.push(tokens);
+  }
+
+  // 최신 분(마지막 행)부터 역순으로 유효한 실측 기온 탐색
+  for (let i = dataRows.length - 1; i >= 0; i--) {
+    const tokens = dataRows[i];
+    const tm = tokens[0];
+    const temp = parseFloat(tokens[taIdx]);
+    if (!Number.isNaN(temp) && temp > -50 && temp < 60) {
+      const observedAt = `${tm.slice(0, 4)}-${tm.slice(4, 6)}-${tm.slice(6, 8)} ${tm.slice(8, 10)}:${tm.slice(10, 12)}`;
+      return { temp, observedAt };
+    }
+  }
+
+  throw new Error("AWS 유효 기온 데이터 없음");
+}
+
+// 1순위: 기상청 API허브 방재기상관측(AWS) 매분 실측자료 (강서 404)
+async function fetchFromAwsMin(authKey) {
+  const tm1 = formatKstYmdhm(getKstDate(-15));
+  const tm2 = formatKstYmdhm(getKstDate(0));
+  const url =
+    `https://apihub.kma.go.kr/api/typ01/cgi-bin/url/nph-aws2_min` +
+    `?tm1=${tm1}&tm2=${tm2}&stn=${LOCATION.awsStn}&disp=0&help=0` +
+    `&authKey=${encodeURIComponent(authKey)}`;
+
+  const res = await fetchWithTimeout(url, {}, KMA_TIMEOUT_MS);
+  if (!res.ok) {
+    throw new Error(`AWS HTTP ${res.status}`);
+  }
+
+  const text = await res.text();
+  const parsed = parseAwsMinTemp(text, LOCATION.awsStn);
+  return {
+    temp: parsed.temp,
+    observedAt: parsed.observedAt,
+    source: `${LOCATION.awsName} 실측(${LOCATION.awsStn})`
+  };
+}
 
 function parseDfsGridTemp(text) {
   const cleaned = text
@@ -351,7 +427,7 @@ function parseDfsGridTemp(text) {
   return val;
 }
 
-// 1순위: 초단기실황 JSON
+// 2순위: 초단기실황 JSON
 async function fetchFromTyp02Json(authKey) {
   const offsets = [0, -60];
   let lastError = "";
@@ -365,7 +441,7 @@ async function fetchFromTyp02Json(authKey) {
       `&nx=${LOCATION.nx}&ny=${LOCATION.ny}` +
       `&authKey=${encodeURIComponent(authKey)}`;
 
-    const res = await fetchWithTimeout(url, {}, 3500);
+    const res = await fetchWithTimeout(url, {}, KMA_TIMEOUT_MS);
     if (!res.ok) {
       lastError = `typ02 HTTP ${res.status}`;
       if (res.status === 401 || res.status === 403 || res.status === 404) {
@@ -404,7 +480,7 @@ async function fetchFromTyp02Json(authKey) {
   throw new Error(lastError || "초단기실황 조회 실패");
 }
 
-// 2순위: 초단기실황 격자
+// 3순위: 초단기실황 격자
 async function fetchFromTyp01OdamGrid(authKey) {
   const offsets = [0, -60];
   let lastError = "";
@@ -440,7 +516,7 @@ async function fetchFromTyp01OdamGrid(authKey) {
   throw new Error(lastError || "초단기실황 격자 조회 실패");
 }
 
-// 3순위: 단기예보 격자
+// 4순위: 단기예보 격자 (실황 전체 장애 시 최후 폴백)
 function getLatestShrtTmfc() {
   const ref = getKstDate(-15);
   const hour = ref.getUTCHours();
@@ -493,7 +569,12 @@ async function fetchMagokTemp(env) {
   }
 
   const errors = [];
-  for (const fn of [fetchFromTyp02Json, fetchFromTyp01OdamGrid, fetchFromTyp01ShrtGrid]) {
+  for (const fn of [
+    fetchFromAwsMin,
+    fetchFromTyp02Json,
+    fetchFromTyp01OdamGrid,
+    fetchFromTyp01ShrtGrid
+  ]) {
     try {
       const result = await fn(authKey);
       return {
@@ -517,7 +598,6 @@ function getBarkModeParams(mode, alarmSound) {
   const validSound = ALLOWED_SOUNDS.has(alarmSound) ? alarmSound : "alarm";
   switch (mode) {
     case "vibrate":
-      // 소리 출력 0 + 무음 오디오 트랙 (iOS 도착 진동 펄스 유발용)
       return {
         level: "critical",
         volume: 0,
@@ -609,7 +689,6 @@ async function pushToNtfy(user, { title, body, clickUrl }) {
   }
 
   const targetUrl = clickUrl || `https://ntfy.sh/${encodeURIComponent(topic)}`;
-  // 크게(high)일 때만 시계 알람음(priority 5), 진동만/작게/보통은 일반 알림 등급(priority 4)
   const priority = user.mode === "high" ? 5 : 4;
 
   const payload = {
@@ -634,7 +713,7 @@ async function pushToNtfy(user, { title, body, clickUrl }) {
       method: "POST",
       headers: {
         "Content-Type": "application/json; charset=utf-8",
-        "User-Agent": "magok-temp-alarm/2.2"
+        "User-Agent": "magok-temp-alarm/2.3"
       },
       body: JSON.stringify(payload)
     },
@@ -694,7 +773,6 @@ async function sendAlerts(env, state, ctx, { alarm, temp, observedAt, origin, is
 
   const clickUrl = origin ? `${origin}/?alert=${encodeURIComponent(alarm.id)}` : "";
 
-  // 1회차 즉시 발송 (모든 활성 수신자)
   const results = await Promise.all(
     activeUsers.map((user) =>
       sendSingleUserOnce(user, { title, body, sound: alarm.sound, clickUrl })
@@ -718,8 +796,6 @@ async function sendAlerts(env, state, ctx, { alarm, temp, observedAt, origin, is
     throw new Error(failed.map((f) => f.error).join(" / ") || "알림 발송 실패");
   }
 
-  // '진동만(vibrate)' 수신자는 iOS/Android 모두 1회만 진동하고 멈추지 않도록
-  // 백그라운드(ctx.waitUntil)에서 3.5초 간격으로 추가 진동 펄스(2~5회차)를 연속 발송
   const vibrateUsers = activeUsers.filter((u) => u.mode === "vibrate");
   if (vibrateUsers.length > 0 && VIBRATE_REPEAT_COUNT > 1) {
     const runFollowUpVibrations = async () => {
@@ -852,7 +928,7 @@ export default {
         });
       }
 
-      // 3) 외기온도 조회 (3분 이내 재요청은 캐시로 즉시 응답 -> 기상청 지연·부하 방지)
+      // 3) 외기온도 조회 (1분 이내 재요청은 캐시로 즉시 응답)
       if (pathname === "/api/temp" && method === "GET") {
         const state = await loadState(env);
         const prev = state.lastCheck;
