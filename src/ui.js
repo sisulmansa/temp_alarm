@@ -431,40 +431,57 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           • 아이폰 Bark 긴급 알림(무음·수면 돌파 / 진동 전용 및 음량 조절 지원)
         </div>
 
-
-
-        <!-- 동파 예방 활동 -->
+        <!-- 동파 예방 활동 (최신 지침 반영) -->
         <section id="prevent" class="ref-card prevent-card">
           <div class="ref-title" style="color: #17324d;">🛡️ 동파 예방 활동</div>
 
-                    <div class="prevent-block">
-            <div class="prevent-sub-title text-danger">1. 천장온도(OUT) 1℃ 이하시 천장내부 조치사항</div>
+          <div class="prevent-block">
+            <div class="prevent-sub-title text-danger">1. 측정온도 1℃ 미만 조치사항</div>
             <table class="table table-bordered bypass-table">
               <thead>
                 <tr>
-                  <th>위험물운반로</th>
-                  <th>에스컬레이터 앞</th>
+                  <th>위험물운반로(천장 내부)</th>
+                  <th>에스컬레이터 앞(천장 내부)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="fw-bold text-primary">
-                  <td>열선 전원램프 점등상태 확인</td>
+                  <td>열선 전원램프 점등 상태 확인</td>
                   <td>점검구 개방</td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-        
           <div class="prevent-block">
-            <div class="prevent-sub-title">2. 외기온도 저하에 따른 공조기 난방수 By-Pass 개도</div>
+            <div class="prevent-sub-title">2. 외기 -10℃ 이하 시</div>
+            <ul class="mb-0 ps-3">
+              <li>방재센터 1명 상주</li>
+              <li>E8동 협력사사무실용, E6동 업무지원팀용, E5동 세미나실용, E5~8동 로비용, E5,7동 연구실용 공조기 <strong>총 15대 가동</strong></li>
+              <li>E6동 1층 남측 <strong>EHP 4대 가동</strong></li>
+              <li>E5.7.8동 로비용 공조기 <strong>급기 온도 40℃ 유지</strong></li>
+            </ul>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">3. 외기 -5℃ 이하 시</div>
+            <div class="ps-2">말단 차압 <strong>1Bar 운영</strong> / -5℃ 이상 시 <strong>0.7~0.9Bar 탄력적 운영</strong></div>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">4. 동파사고 발생 시</div>
+            <div class="ps-2">방재센터 1명, 대기환경배기설비 1명 이동 및 순차적 Off</div>
+          </div>
+
+          <div class="prevent-block">
+            <div class="prevent-sub-title">5. 외기온도 저하에 따른 공조기 난방수 By-Pass 개도량</div>
             <table class="table table-bordered bypass-table">
               <thead>
                 <tr>
-                  <th>0°C</th>
-                  <th>-5°C</th>
-                  <th>-10°C</th>
-                  <th>-15°C</th>
+                  <th>0℃</th>
+                  <th>-5℃</th>
+                  <th>-10℃</th>
+                  <th>-15℃</th>
                 </tr>
               </thead>
               <tbody>
@@ -479,27 +496,10 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           </div>
 
           <div class="prevent-block">
-            <div class="prevent-sub-title">3. 동파사고 발생 시</div>
-            <div class="ps-2">방재센터 1명, 대기환경배기설비 1명 이동 및 순차적 Off</div>
-          </div>
-
-          <div class="prevent-block">
-            <div class="prevent-sub-title">4. 외기 -10°C 이하 시</div>
-            <ul class="mb-0 ps-3">
-              <li>방재실 0~3H, 3~6H 번갈아 1명 대기</li>
-              <li>E5동 세미나실용  공조기 가동</li>
-              <li>E57동 연구실용 공조기 가동</li>
-              <li>E6동 업무지원팀용 공조기 가동</li>
-              <li>E6동 1층 E/S 앞 EHP 2대 가동</li>
-              <li>E8동 협력사사무실용 공조기 가동</li>
-            </ul>
-          </div>
-
-          <div class="prevent-block">
-            <div class="prevent-sub-title">5. 방재센터 모니터링 대상</div>
+            <div class="prevent-sub-title">6. 방재센터 모니터링 대상</div>
 
             <div class="monitor-sub">
-              <strong class="d-block text-dark mb-1">1) 각 동 난방 열교환기 / 설정온도 미달 시 (단계별)</strong>
+              <strong class="d-block text-dark mb-1">1) 각 동 난방 열교환기 / 설정 온도 미달 시 (단계별)</strong>
               <div>① 순환펌프 추가 가동</div>
               <div>② Main By-Pass 개방</div>
               <div>③ 각 열교환기 별 By-Pass 개방 <span class="text-danger fw-bold">(방재센터 및 각 현장 기계실 1명 필수 대기)</span></div>
@@ -507,15 +507,15 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
             </div>
 
             <div class="monitor-sub">
-              <strong class="d-block text-dark mb-1">2) 공조기 급기온도 및 동파방지댐퍼코일 토출온도 등</strong>
+              <strong class="d-block text-dark mb-1">2) 공조기 급기 온도 및 동파방지댐퍼코일 토출 온도 등</strong>
               <div>① 현장 난방 밸브 동작 상태 확인 / 미동작 시 By-Pass 추가 개방</div>
-              <div>② 동파방지 댐퍼코일 댐퍼 액츄에이터 고장 시 / 액츄에이터 분리 수동 개방</div>
+              <div>② 동파방지댐퍼코일 댐퍼 액츄에이터 고장 시 / 액츄에이터 분리 수동 개방</div>
             </div>
 
             <div class="monitor-sub">
               <strong class="d-block text-dark mb-1">3) FCU 파이프 온도</strong>
-              <div>① 파이프 온도 3°C or 실내온도 1°C 이하 시 동파방지모드 가동 <span class="text-danger">(파이프 온도 2°C 알람)</span></div>
-              <div>② 실내온도 23°C 이상 시 동파방지모드 정지</div>
+              <div>① 파이프 온도 3℃ or 실내온도 1℃ 이하 시 동파방지모드 가동 <span class="text-danger">(알람 : 2℃)</span></div>
+              <div>② 실내온도 23℃ 이상 시 동파방지모드 정지</div>
               <div>③ FCU 가동 후 파이프 온도 상승 및 정상 동작 유무 확인</div>
             </div>
           </div>
