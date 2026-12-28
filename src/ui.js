@@ -378,19 +378,19 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           </div>
         </section>
 
-        <!-- 3. 휴무일용 전체 알람 일시정지 (마스터 스위치) -->
+        <!-- 3. 휴무일용 전체알람 일시정지 (마스터 스위치) -->
         <section id="masterCard" class="panel-card master-card">
           <div class="d-flex justify-content-between align-items-center">
             <div>
               <div class="fw-bold" style="font-size: 15px;">
-                전체 알람 감시
-                <span id="masterBadge" class="badge bg-success ms-1" style="font-size: 11px;">작동 중</span>
+                전체알람 감시
+                <span id="masterBadge" class="badge bg-success ms-1" style="font-size: 11px;">작동중</span>
               </div>
               <div id="masterDesc" class="text-muted mt-1" style="font-size: 12.5px;">
-                21시 · 00시 · 03시 · 06시 정각에 긴급 알림
+                21시 · 00시 · 03시 · 06시 정각에 긴급알림
               </div>
             </div>
-            <label class="switch ms-3" aria-label="전체 알람 감시 마스터 스위치">
+            <label class="switch ms-3" aria-label="전체알람 감시마스터 스위치">
               <input id="masterSwitch" type="checkbox" checked onchange="toggleMaster(this.checked)" />
               <span class="slider round"></span>
             </label>
@@ -415,7 +415,7 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
         <!-- 5. 알람 목록 헤더 & + 추가 버튼 -->
         <div class="d-flex justify-content-between align-items-center mb-2 mt-3 px-1">
           <h2 class="h6 fw-bold mb-0" style="color: #17324d;">
-            ⏰ 설정된 온도 구간 알람 (<span id="alarmCount">0</span> / 5)
+            ⏰ 설정된 온도구간 알람 (<span id="alarmCount">0</span> / 5)
           </h2>
           <button id="addAlarmBtn" type="button" class="btn btn-primary btn-sm rounded-pill px-3 fw-bold shadow-sm" style="background-color: #17324d; border-color: #17324d;" onclick="openAddModal()">
             + 추가
@@ -441,12 +441,12 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
               <thead>
                 <tr>
                   <th>위험물운반로(천장 내부)</th>
-                  <th>에스컬레이터 앞(천장 내부)</th>
+                  <th>E/S 앞(천장 내부)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr class="fw-bold text-primary">
-                  <td>열선 전원램프 점등 상태 확인</td>
+                  <td>열선 전원램프 점등상태 확인</td>
                   <td>점검구 개방</td>
                 </tr>
               </tbody>
@@ -457,20 +457,29 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
             <div class="prevent-sub-title">2. 외기 -10℃ 이하 시</div>
             <ul class="mb-0 ps-3">
               <li>방재센터 1명 상주</li>
-              <li>E8동 협력사사무실용, E6동 업무지원팀용, E5동 세미나실용, E5~8동 로비용, E5,7동 연구실용 공조기 <strong>총 15대 가동</strong></li>
+              <li>
+                E57동 연구실용 공조기 <strong>총 15대 가동</strong><br>
+                E5동 세미나실용<br>
+                E5~8동 로비용<br>
+                E6동 업무지원팀용<br> 
+                E8동 협력사사무실용
+              </li>
+              <li>E578동 로비용 공조기 <strong>급기온도 40℃ 유지</strong></li>
               <li>E6동 1층 남측 <strong>EHP 4대 가동</strong></li>
-              <li>E5.7.8동 로비용 공조기 <strong>급기 온도 40℃ 유지</strong></li>
             </ul>
           </div>
 
           <div class="prevent-block">
-            <div class="prevent-sub-title">3. 외기 -5℃ 이하 시</div>
-            <div class="ps-2">말단 차압 <strong>1Bar 운영</strong> / -5℃ 이상 시 <strong>0.7~0.9Bar 탄력적 운영</strong></div>
+            <div class="prevent-sub-title">3. 외기 -5℃ 이하시</div>
+            <div class="ps-2">
+              말단 차압 <strong>1Bar 운영</strong> <br>
+              -5℃ 이상시 <strong>0.7~0.9Bar 탄력적 운영</strong>
+            </div>
           </div>
 
           <div class="prevent-block">
             <div class="prevent-sub-title">4. 동파사고 발생 시</div>
-            <div class="ps-2">방재센터 1명, 대기환경배기설비 1명 이동 및 순차적 Off</div>
+            <div class="ps-2">방재센터 1명, 대기환경배기설비 1명 이동 및 순차적 OFF</div>
           </div>
 
           <div class="prevent-block">
@@ -499,24 +508,24 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
             <div class="prevent-sub-title">6. 방재센터 모니터링 대상</div>
 
             <div class="monitor-sub">
-              <strong class="d-block text-dark mb-1">1) 각 동 난방 열교환기 / 설정 온도 미달 시 (단계별)</strong>
-              <div>① 순환펌프 추가 가동</div>
+              <strong class="d-block text-dark mb-1">1) 각동 난방 열교환기 / 설정온도 미달시 (단계별)</strong>
+              <div>① 순환펌프 추가가동</div>
               <div>② Main By-Pass 개방</div>
-              <div>③ 각 열교환기 별 By-Pass 개방 <span class="text-danger fw-bold">(방재센터 및 각 현장 기계실 1명 필수 대기)</span></div>
-              <div>④ 공조기 설정 온도 하향 조정</div>
+              <div>③ 각 열교환기별 By-Pass 개방 <span class="text-danger fw-bold">(방재센터 및 각 현장 기계실 1명 필수대기)</span></div>
+              <div>④ 공조기 설정온도 하향조정</div>
             </div>
 
             <div class="monitor-sub">
-              <strong class="d-block text-dark mb-1">2) 공조기 급기 온도 및 동파방지댐퍼코일 토출 온도 등</strong>
-              <div>① 현장 난방 밸브 동작 상태 확인 / 미동작 시 By-Pass 추가 개방</div>
-              <div>② 동파방지댐퍼코일 댐퍼 액츄에이터 고장 시 / 액츄에이터 분리 수동 개방</div>
+              <strong class="d-block text-dark mb-1">2) 공조기 급기온도 및 동파방지댐퍼코일 토출온도 등</strong>
+              <div>① 현장 난방밸브 동작상태 확인 / 미동작시 By-Pass 추가개방</div>
+              <div>② 동파방지댐퍼코일 댐퍼 액츄에이터 고장시 / 액츄에이터 분리 수동개방</div>
             </div>
 
             <div class="monitor-sub">
               <strong class="d-block text-dark mb-1">3) FCU 파이프 온도</strong>
-              <div>① 파이프 온도 3℃ or 실내온도 1℃ 이하 시 동파방지모드 가동 <span class="text-danger">(알람 : 2℃)</span></div>
-              <div>② 실내온도 23℃ 이상 시 동파방지모드 정지</div>
-              <div>③ FCU 가동 후 파이프 온도 상승 및 정상 동작 유무 확인</div>
+              <div>① 파이프 온도 3℃ or 실내온도 1℃ 이하시 동파방지모드 가동 <span class="text-danger">(알람 : 2℃)</span></div>
+              <div>② 실내온도 23℃ 이상시 동파방지모드 정지</div>
+              <div>③ FCU 가동후 파이프온도 상승 및 정상동작 유무확인</div>
             </div>
           </div>
         </section>
