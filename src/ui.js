@@ -458,14 +458,14 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
             <ul class="mb-0 ps-3">
               <li>방재센터 1명 상주</li>
               <li>
-                E57동 연구실용 공조기 <strong>총 15대 가동</strong><br>
                 E5동 세미나실용<br>
+                E57동 연구실용 공조기 <strong>총 15대 가동</strong><br>
                 E5~8동 로비용<br>
+                E578동 로비용 공조기 <strong>급기온도 40℃ 유지</strong> <br>
                 E6동 업무지원팀용<br> 
+                E6동 1층 남측 <strong>EHP 4대 가동</strong>
                 E8동 협력사사무실용
               </li>
-              <li>E578동 로비용 공조기 <strong>급기온도 40℃ 유지</strong></li>
-              <li>E6동 1층 남측 <strong>EHP 4대 가동</strong></li>
             </ul>
           </div>
 
@@ -483,7 +483,7 @@ export function renderHtml({ locationName, homeUrl, patrolUrl }) {
           </div>
 
           <div class="prevent-block">
-            <div class="prevent-sub-title">5. 외기온도 저하에 따른 공조기 난방수 By-Pass 개도량</div>
+            <div class="prevent-sub-title">5. 외기온도에 따른 공조기 난방수 By-Pass 개도량</div>
             <table class="table table-bordered bypass-table">
               <thead>
                 <tr>
